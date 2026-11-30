@@ -81,6 +81,44 @@
     margin-bottom: 0;
 }
 
+/* ---- 分类位置：详情页移到标题右侧 ----
+   列表页保持「分类在标题上方」；详情页把分类挂到标题同一行的右端。
+   .gt-article-head 用 display: contents，让子元素继续直接参与 .article-details
+   的纵向 flex，列表页的间距与改版前逐像素一致。 */
+.gt-article-head {
+    display: contents;
+}
+
+.gt-article-head--single {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    > .article-title-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    /* 胶囊比标题首行略矮，上提 2px 让视觉重心贴近首行中线 */
+    > .article-category {
+        flex: 0 0 auto;
+        margin-top: 2px;
+    }
+
+    /* 窄屏标题被挤成竖排就不好看了：退回「分类在上、标题在下」。
+       column 方向上 flex-start 只会按内容宽度收缩，必须改回 stretch，
+       否则长标题会算成 max-content 宽度并横向溢出。 */
+    @media (max-width: 767px) {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+
+        > .article-category {
+            margin-top: 0;
+        }
+    }
+}
+
 /* 分类底色是主题按名字哈希生成的粉彩色（内联 style），适合浅色背景；
    暗色下这些 hsl(…,84%) 的亮块会刺眼，改回中性胶囊，与标签同一套色阶。
    用 !important 是因为内联样式优先级高于任何选择器。 */

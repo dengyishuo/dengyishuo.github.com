@@ -1,0 +1,20 @@
+{{- /*
+    格物堂 · 分类胶囊（站点层新增）
+    从 article/components/details.html 拆出来，因为同一份标记要在两个位置渲染：
+      - 列表页：标题上方（原样）
+      - 详情页：标题右侧（见 details.html 与 custom.scss 的 .gt-article-head--single）
+    只输出 <header class="article-category">，不含外层容器。
+*/ -}}
+{{- $Page := . -}}
+{{- with $Page.Params.categories }}
+<header class="article-category">
+    {{ range ($Page.GetTerms "categories") }}
+        {{ $color := partial "helper/color-from-str" .LinkTitle }}
+        {{ $BackgroundColor := default $color.BackgroundColor .Params.style.background }}
+        {{ $TextColor := default $color.TextColor .Params.style.color }}
+        <a href="{{ .RelPermalink }}" style="background-color: {{ $BackgroundColor | safeCSS }}; color: {{ $TextColor | safeCSS }};">
+            {{ .LinkTitle }}
+        </a>
+    {{ end }}
+</header>
+{{- end }}

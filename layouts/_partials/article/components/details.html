@@ -1,37 +1,36 @@
 {{- /*
     格物堂 · 文章块信息区（站点层覆盖）
     与主题原版的差异：
-      1. 分类保留在标题上方；
+      1. 列表页：分类在标题上方；详情页：分类移到标题右侧同一行（.gt-article-head--single）；
       2. 日期/阅读时长在左，标签移到底部右下角右对齐；
       3. 标签采用轻量 chip 样式（见 assets/scss/custom.scss）。
+    列表页用 .gt-article-head 不加修饰类，靠 display:contents 让子元素继续参与
+    .article-details 的纵向 flex，间距与改版前完全一致。
 */ -}}
 {{- $IsList := .IsList -}}
 {{- $Page := .Page -}}
 <div class="article-details">
-    {{ if $Page.Params.categories }}
-    <header class="article-category">
-        {{ range ($Page.GetTerms "categories") }}
-            {{ $color := partial "helper/color-from-str" .LinkTitle }}
-            {{ $BackgroundColor := default $color.BackgroundColor .Params.style.background }}
-            {{ $TextColor := default $color.TextColor .Params.style.color }}
-            <a href="{{ .RelPermalink }}" style="background-color: {{ $BackgroundColor | safeCSS }}; color: {{ $TextColor | safeCSS }};">
-                {{ .LinkTitle }}
-            </a>
+    <div class="gt-article-head{{ if not $IsList }} gt-article-head--single{{ end }}">
+        {{ if $IsList }}
+            {{ partial "article/components/category" $Page }}
         {{ end }}
-    </header>
-    {{ end }}
 
-    <div class="article-title-wrapper">
-        <h2 class="article-title">
-            <a href="{{ $Page.RelPermalink }}">
-                {{- $Page.Title -}}
-            </a>
-        </h2>
+        <div class="article-title-wrapper">
+            <h2 class="article-title">
+                <a href="{{ $Page.RelPermalink }}">
+                    {{- $Page.Title -}}
+                </a>
+            </h2>
 
-        {{ with $Page.Description }}
-        <h3 class="article-subtitle">
-            {{ . }}
-        </h3>
+            {{ with $Page.Description }}
+            <h3 class="article-subtitle">
+                {{ . }}
+            </h3>
+            {{ end }}
+        </div>
+
+        {{ if not $IsList }}
+            {{ partial "article/components/category" $Page }}
         {{ end }}
     </div>
 
