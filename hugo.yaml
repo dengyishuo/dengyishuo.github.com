@@ -84,6 +84,23 @@ params:
     since: 2010
     customText: "让知识美好生活"
 
+  # 评论：Waline（自建后端，读者填昵称即可评论，无需账号）
+  # serverURL 为空时，模板不输出任何评论区（见 layouts/_partials/comments/provider/waline.html）
+  comments:
+    enabled: true
+    provider: waline
+    waline:
+      serverURL: ""
+      lang: "zh-CN"
+      # 必填项限定为昵称，邮箱选填 —— 降低留言门槛
+      requiredMeta: ["nick"]
+      login: "disable"
+      pageSize: 10
+      wordLimit: [0, 1000]
+      emoji:
+        - "https://cdn.jsdelivr.net/npm/@waline/emojis@1.1.0/weibo"
+        - "https://cdn.jsdelivr.net/npm/@waline/emojis@1.1.0/bilibili"
+
   widgets:
     homepage:
       - type: search

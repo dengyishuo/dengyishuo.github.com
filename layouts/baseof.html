@@ -75,6 +75,15 @@
             {{- block "right-sidebar" . -}}{{ end }}
             <main class="main full-width">
                 {{- block "main" . }}{{- end }}
+
+                {{- /* 评论：全站所有页面统一在这一处渲染（包括首页、列表、分类、标签、归档、
+                       关于我、作品、友链、文章页）。single.html 里原本的引入已移除，避免重复。
+                       单页要关掉评论区，front matter 写 comments: false 即可。404 页不放。 */ -}}
+                {{- $showComments := ne .Kind "404" -}}
+                {{- if eq .Params.comments false }}{{ $showComments = false }}{{ end -}}
+                {{- if $showComments }}
+                    {{ partial "comments/include" . }}
+                {{- end -}}
             </main>
         </div>
         {{ partial "footer/include.html" . }}
