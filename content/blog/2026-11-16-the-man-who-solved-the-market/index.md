@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2026-11-16'
 slug: the-man-who-solved-the-market
 categories:
-- 随笔
+- 读书
 tags:
   - 量化投资
   - 读书

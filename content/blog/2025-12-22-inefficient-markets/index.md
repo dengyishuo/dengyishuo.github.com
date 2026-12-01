@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2025-12-22'
 slug: inefficient-markets
 categories:
-- 随笔
+- 读书
 tags:
   - 量化投资
   - 读书

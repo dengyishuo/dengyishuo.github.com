@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2011-11-22'
 slug: who-determines-your-taste-on-arts
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

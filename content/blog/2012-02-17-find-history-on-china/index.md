@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2012-02-17'
 slug: find-history-on-china
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
   - 宏观经济

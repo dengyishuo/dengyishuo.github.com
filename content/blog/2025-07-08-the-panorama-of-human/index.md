@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2025-07-08'
 slug: the-panorama-of-human
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

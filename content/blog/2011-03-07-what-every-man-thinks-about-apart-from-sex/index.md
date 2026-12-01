@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2011-03-07'
 slug: what-every-man-thinks-about-apart-from-sex
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

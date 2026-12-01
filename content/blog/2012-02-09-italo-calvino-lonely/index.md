@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2012-02-09'
 slug: italo-calvino-lonely
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

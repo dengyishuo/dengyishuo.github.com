@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2026-11-29'
 slug: wo-yu-ditan
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2011-06-27'
 slug: financial-risk-forcasting
 categories:
-- 随笔
+- 读书
 tags:
   - 量化投资
   - 读书

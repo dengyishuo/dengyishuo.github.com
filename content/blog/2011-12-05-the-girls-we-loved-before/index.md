@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2011-12-05'
 slug: the-girls-we-loved-before
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---

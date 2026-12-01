@@ -4,7 +4,7 @@ author: 揖光尘
 date: '2026-11-22'
 slug: finite-and-infinite-games
 categories:
-- 随笔
+- 读书
 tags:
   - 读书
 ---
