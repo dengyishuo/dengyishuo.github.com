@@ -1,16 +1,15 @@
 {{- /*
     格物堂 · 页脚（站点层覆盖）
     与主题原版的差异：
-      1. 版权 / 标语 / 构建信息合并为**单行横排**，之间用中点分隔
+      1. 版权 / 标语合并为**单行横排**，之间用中点分隔
          （原版用 <br /> 强制换行，形成 4 行竖排）
-      2. 去掉 customText 后的强制换行
+      2. **去掉「使用 Hugo 构建」「主题 Stack 由 Jimmy 设计」两条署名**
+         —— 主题是 MIT 许可，允许移除可见署名；LICENSE 仍保留在
+         themes/hugo-theme-stack/LICENSE，符合许可要求。
+         要恢复：把下面注释掉的两行 span 放回来即可（i18n 键未删）。
+      3. 去掉 customText 后的强制换行
     各项仍走 i18n，保持可翻译。
 */ -}}
-{{- $ThemeVersion := "4.0.3" -}}
-
-{{- $Generator := `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>` -}}
-{{- $Theme := printf `<a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="%s">Stack</a>` $ThemeVersion -}}
-{{- $DesignedBy := `<a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>` -}}
 
 <footer class="site-footer">
     <div class="gt-footer-row">
@@ -26,7 +25,9 @@
             <span class="gt-footer-item">{{ . | safeHTML }}</span>
         {{- end }}
 
+        {{- /* 已移除：使用 Hugo 构建 / 主题 Stack 由 Jimmy 设计
         <span class="gt-footer-item">{{ T "footer.builtWith" (dict "Generator" $Generator) | safeHTML }}</span>
         <span class="gt-footer-item">{{ T "footer.designedBy" (dict "Theme" $Theme "DesignedBy" $DesignedBy) | safeHTML }}</span>
+        */ -}}
     </div>
 </footer>
