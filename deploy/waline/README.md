@@ -8,6 +8,77 @@
 
 ---
 
+## 当前状态（2026-12-01）
+
+**卡在 Vercel 账号风控，等人工审核中。**
+
+登录时 GitHub 双因素认证已通过，但 Vercel 返回：
+
+```
+vercel.com/login?error=user_blocked
+error_message=Your account requires further verification.
+```
+
+排查结论：**是账号被标记，不是网络问题**。已用干净的北京电信 IP（106.120.66.154，
+proxy/hosting 标记均为 false）复测，同样被拦。重试、换 IP、换浏览器都无效。
+
+唯一渠道是恢复表单：`https://vercel.com/accountrecovery`
+
+| 表单项 | 选/填 |
+|---|---|
+| Issue category | **Access an existing Vercel account** |
+| 说明 | 见下方「提交材料草稿」 |
+
+审核通过后回到第 1 步继续，流程不变。
+
+### 提交材料草稿（可直接粘贴）
+
+```
+My account is blocked at sign-in with the error "Your account requires further
+verification" (vercel.com/login?error=user_blocked).
+
+Timeline:
+- I signed in via "Continue with GitHub".
+- GitHub two-factor authentication was completed successfully.
+- Vercel then redirected back to the login page with the user_blocked error.
+
+I am not aware of any policy violation. I attempted the sign-in several times
+and it fails identically each time.
+
+Environment details:
+- Network: China Telecom Beijing, residential IP 106.120.66.154
+- The connection was verified to have no proxy/VPN flag (ip-api reports
+  proxy=false, hosting=false)
+- Browser: standard Chrome, no extensions blocking scripts
+- Region: Beijing, China
+
+Purpose: I want to deploy a small open-source comment backend (Waline) for my
+personal blog at https://gewutang.cn. No commercial or abusive usage.
+
+Please advise what additional verification you need.
+```
+
+### 如果审核被拒
+
+不要在这个平台上继续耗。退回「自有服务器」方案：阿里云北京服务器
+（101.200.201.73）已确认可装 Node 20 + Caddy 2.6.4，SQLite 存数据，用非标端口
+绕开备案，成本 0。届时改 `hugo.yaml` 的 `serverURL` 一行即可，前端无需改动。
+
+### 顺带记下的平台风险（2026-12）
+
+选后端平台时，除了能不能用，还要看还能活多久：
+
+| 平台 | 状态 |
+|---|---|
+| **Zeabur** | 2026-10-17 宣布停运，**12-31 全面关停**；10 月出过凭证泄露事件 |
+| **LeanCloud** | 2027-01-12 停止对外服务（Valine 用户需迁移） |
+| Gitalk | 1.x 已 EOL（2026-10-16 后不再维护） |
+| Utterances | 基本停更（最后提交 2022） |
+
+结论：评论数据别长期押在单一免费 PaaS 上。上线后记得定期导出备份。
+
+---
+
 ## 1. 一键部署到 Vercel
 
 打开：
