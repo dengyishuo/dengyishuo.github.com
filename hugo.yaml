@@ -60,7 +60,10 @@ params:
   mainSections:
     - blog
   rssFullContent: true
-  favicon: "images/favicon.ico"
+  # favicon 交由站点层 layouts/_partials/head/custom.html 统一输出。
+  # 主题原逻辑会把该值渲染成相对路径（href=images/favicon.ico），
+  # 在 /2026/11/29/xxx/ 这类深层页面会解析到子目录下导致 404。
+  # favicon: "images/favicon.ico"
   dateFormat:
     published: "2006-01-02"
     lastUpdated: "2006-01-02"
