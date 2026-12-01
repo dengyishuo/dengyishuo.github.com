@@ -5,8 +5,7 @@ date: '2011-12-05'
 slug: the-girls-we-loved-before
 categories:
 - 读书
-tags:
-  - 读书
+tags: []
 ---
 
 每个时代，都有一个梦想让人们为之风靡。罗曼·罗兰

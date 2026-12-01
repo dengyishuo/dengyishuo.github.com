@@ -6,7 +6,6 @@ slug: rattle-chap-4
 categories:
 - R语言
 tags:
-  - 读书
   - Rattle
 ---
 ## 第四章 导入数据

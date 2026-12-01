@@ -6,7 +6,6 @@ slug: predict-r-based-on-the-change-of-tsays-book
 categories:
 - R语言
 tags:
-  - 读书
   - R包
   - 时间序列
 ---

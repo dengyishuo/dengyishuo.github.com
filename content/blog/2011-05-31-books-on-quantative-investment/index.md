@@ -8,7 +8,6 @@ categories:
 tags:
   - R
   - 量化投资
-  - 读书
 ---
 * David Ruppert：Statistics and Data Analysis for Financial Engineering
 
