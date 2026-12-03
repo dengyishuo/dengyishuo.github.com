@@ -69,7 +69,7 @@ params:
     lastUpdated: "2006-01-02"
 
   sidebar:
-    subtitle: 让知识美好生活
+    subtitle: 格物 · 致知 · 笃行
     avatar: "images/avatar.png"
 
   article:
@@ -85,7 +85,7 @@ params:
 
   footer:
     since: 2010
-    customText: "让知识美好生活"
+    customText: "格物 · 致知 · 笃行"
 
   widgets:
     homepage:
