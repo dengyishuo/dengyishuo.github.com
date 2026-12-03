@@ -2,10 +2,10 @@
   多尺寸站点图标（唯一输出处；hugo.yaml 的 params.favicon 已注释掉）。
   用 relURL 输出带前导斜杠的路径，避免深层页面（如 /2026/11/29/xxx/）相对路径解析失败。
 
-  ico 内含三帧且内容不同：16px 用单色剪影（三层色在该尺寸会被重采样混成噪点），
-  32/48px 用三层彩色。favicon-16x16.png 同样是单色剪影。
-  apple-touch-icon 为白底不透明并内缩 14%（iOS 会把透明区填黑，圆角也会裁边）。
-  图形源文件见仓库外 brand/flat-icon/，favicon 专用母版为 favicon-master.png（按主体紧裁）。
+  ico 内含三帧且内容不同：16px 为无字盾（白字在该尺寸会被抹成噪点），32/48px 为含「格」字盾。
+  apple-touch-icon 为白底不透明（iOS 会把透明区填黑）。
+  图形源文件见仓库外 brand/ 目录（ge-shield-blue-flip-solid*，青色 #0DC8A7）。
+  曾于 2026-12-03 换成扁平插画图标（commit 51bfa76），同日按用户要求换回，备份在 brand/favicon-bak-20261203/。
 */ -}}
 <link rel="icon" href="{{ "images/favicon.ico" | relURL }}" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | relURL }}">
