@@ -2,7 +2,8 @@
     格物堂 · 页脚（站点层覆盖）
     与主题原版的差异：
       1. 版权 / 标语合并为**单行横排**，之间用中点分隔
-         （原版用 <br /> 强制换行，形成 4 行竖排）
+         （原版用 <br /> 强制换行，形成 4 行竖排）；
+         版权格式为「© 格物堂 · 2010–2026」
       2. **去掉「使用 Hugo 构建」「主题 Stack 由 Jimmy 设计」两条署名**
          —— 主题是 MIT 许可，允许移除可见署名；LICENSE 仍保留在
          themes/hugo-theme-stack/LICENSE，符合许可要求。
@@ -15,9 +16,9 @@
     <div class="gt-footer-row">
         <span class="copyright">&copy;
             {{- if and (.Site.Params.footer.since) (ne .Site.Params.footer.since (int (now.Format "2006"))) -}}
-                {{- printf " %d&ndash;%s %s" .Site.Params.footer.since (now.Format "2006") (default .Site.Title .Site.Copyright) | safeHTML -}}
+                {{- printf " %s &middot; %d&ndash;%s" (default .Site.Title .Site.Copyright) .Site.Params.footer.since (now.Format "2006") | safeHTML -}}
             {{- else -}}
-                {{- printf " %s %s" (now.Format "2006") (default .Site.Title .Site.Copyright) | safeHTML -}}
+                {{- printf " %s &middot; %s" (default .Site.Title .Site.Copyright) (now.Format "2006") | safeHTML -}}
             {{- end -}}
         </span>
 
