@@ -16,13 +16,17 @@
   嘴部与水花里的白色填充误判成透明。改为以「与背景灰的 L1 色差」为主判据
   （背景色差中位数 0 / 最大 13，图形白色 >=75），白色填充恢复为不透明白；
   bbox 仍按旧判据冻结为 733x533，构图与图形尺寸未变。
+  2026-12-04 五次调整：线上文件 md5 已更新，但浏览器仍显示旧 favicon。
+  图标 URL 统一加版本查询串 ?v=d62725f，绕过浏览器对 favicon 的长缓存；
+  以后每次换图只需同步修改这里的版本号。
 
   历史：2026-12-03 曾换扁平插画图标（commit 51bfa76），同日按用户要求换回
   （commit 266b9cf）；2026-12-04 换为现版星环图形并按用户要求
   移除全部旧盾牌素材（brand/ge-shield-* 与 favicon-bak-20261203/，
   已移入废纸篓），不再提供盾牌版回滚。
 */ -}}
-<link rel="icon" href="{{ "images/favicon.ico" | relURL }}" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | relURL }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "images/favicon-32x32.png" | relURL }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | relURL }}">
+{{- /* 版本号用于绕过浏览器对 favicon 的长缓存；每次换图标时同步更新。 */ -}}
+<link rel="icon" href="{{ "images/favicon.ico" | relURL }}?v=d62725f" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | relURL }}?v=d62725f">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "images/favicon-32x32.png" | relURL }}?v=d62725f">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | relURL }}?v=d62725f">
