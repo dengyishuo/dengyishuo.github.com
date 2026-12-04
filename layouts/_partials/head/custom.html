@@ -2,10 +2,16 @@
   多尺寸站点图标（唯一输出处；hugo.yaml 的 params.favicon 已注释掉）。
   用 relURL 输出带前导斜杠的路径，避免深层页面（如 /2026/11/29/xxx/）相对路径解析失败。
 
-  ico 内含三帧且内容不同：16px 为无字盾（白字在该尺寸会被抹成噪点），32/48px 为含「格」字盾。
-  apple-touch-icon 为白底不透明（iOS 会把透明区填黑）。
-  图形源文件见仓库外 brand/ 目录（ge-shield-blue-flip-solid*，青色 #0DC8A7）。
-  曾于 2026-12-03 换成扁平插画图标（commit 51bfa76），同日按用户要求换回，备份在 brand/favicon-bak-20261203/。
+  2026-12-04 起用「星环图形」图标：由带字标的原图剥离而来，
+  Vision OCR 定位文字（格物堂 y664–821、- gewutang - y828–920）后裁掉，
+  只保留上方图形；按 B−R 色差抠掉中性灰底，居中放进正方形母版。
+  ico 内含三帧且内容不同：16px 为深蓝单色剪影（细星轨经形态学开运算去除），
+  32/48px 为彩色。apple-touch-icon 为白底不透明（iOS 会把透明区填黑）。
+
+  回滚：盾牌「格」图标六件套原样存放在仓库外
+  brand/favicon-bak-20261203/（md5 已核对一致），直接覆盖回来即可。
+  历史：2026-12-03 曾换扁平插画图标（commit 51bfa76），同日按用户要求换回
+  （commit 266b9cf）；2026-12-04 换为现版星环图形。
 */ -}}
 <link rel="icon" href="{{ "images/favicon.ico" | relURL }}" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | relURL }}">
