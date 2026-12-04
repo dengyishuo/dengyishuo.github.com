@@ -1991,3 +1991,82 @@ footer.site-footer {
         text-align: left;
     }
 }
+
+/* ============================================================
+   16. 全站字体：宋体为底，楷体作引用与链接
+   参考 yihui.org 的中文排印思路，但范围放大到全站：
+   默认字体（含导航、卡片、标题）统一宋体，引用块与超链接用楷体。
+
+   为什么不引 @font-face 下载字体：
+   - 字体栈靠回退天然分工，西文命中前面的 Palatino，中文一路落到宋体，
+     不需要 unicode-range 那套；
+   - macOS 自带 Songti SC / KaiTi，Windows 自带 SimSun / KaiTi，
+     本地就有，省掉两兆多的下载；
+   - yihui 那两个 woff2 是按他自己文章子集化的（各约 1MB），
+     覆盖不到完整字表，做兜底价值有限。
+
+   实测（Chrome CSS.getPlatformFontsForNode）：
+   macOS 上 Songti SC / KaiTi / Palatino 均命中；
+   注意「Kaiti SC」这个家族名在本机反而不可用，要写「KaiTi」。
+   ============================================================ */
+:root {
+    --gt-serif-cn: Palatino, "Palatino Linotype", "Palatino LT STD",
+        "Songti SC", STSong, "Source Han Serif CN", "Noto Serif CJK SC",
+        SimSun, "Songti TC", PMingLiU, serif;
+
+    --gt-kai-cn: "KaiTi", "Kaiti SC", STKaiti, "Kaiti TC",
+        "AR PL KaitiM GB", "Palatino Linotype", Palatino, serif;
+
+    /* 全站默认字体。--article-font-family 默认就是 var(--base-font-family)，
+       所以正文与文章标题会一起跟过来，不用另外声明。 */
+    --base-font-family: var(--gt-serif-cn);
+}
+
+/* 引用块：全站生效（正文、首页、关于页都算） */
+blockquote {
+    font-family: var(--gt-kai-cn);
+}
+
+/* 超链接：全站生效 */
+a {
+    font-family: var(--gt-kai-cn);
+}
+
+/* 但有两类链接不能吃楷体，否则会把整块内容一起改掉：
+   1) 标题里的链接 —— 详情页与列表页的标题都是 <h2 class="article-title"><a>标题</a></h2>，
+      放任 a 生效的话标题会整个变成楷体，正文宋体标题楷体的层级就乱了；
+   2) 容器型链接 —— 品牌区、首页门卡片、GitHub 卡片，a 里包着一整块内容。 */
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a,
+.gt-brand,
+.gt-door,
+.gt-github__card {
+    font-family: inherit;
+}
+
+/* 代码块与行内代码里的链接保持等宽，否则 URL 会被楷体撑得很怪 */
+code a,
+pre a,
+.highlight a,
+kbd a {
+    font-family: var(--code-font-family);
+}
+
+.article-content {
+    /* 中文强调不用斜体：换楷体并回正，靠字形差异表达强调 */
+    em {
+        font-family: var(--gt-kai-cn);
+        font-style: normal;
+    }
+}
+
+/* 宋体的横画比黑体细，antialiased 在浅色底上会把细横画压灰。
+   全站都是宋体了，这里把抗锯齿交回系统默认，保住笔画层次。 */
+body {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+}

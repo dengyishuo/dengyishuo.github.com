@@ -1,0 +1,10 @@
+{{- /*
+  覆盖主题的 head/custom-font.html，去掉 Google Fonts 的 Lato 加载。
+
+  2026-12-04 全站默认字体改为宋体栈（见 assets/scss/custom.scss 第 16 节），
+  Lato 已不再被任何选择器引用，继续加载只是白等：
+  两个 preconnect + 一个 CSS + 三个 woff2，且 fonts.googleapis.com
+  在大陆网络下经常卡住首屏。
+
+  若将来想换回 Lato 或引入别的 webfont，把对应 link 写在这里即可。
+*/ -}}
