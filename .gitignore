@@ -6,6 +6,9 @@ Thumbs.db
 /resources/
 .hugo_build.lock
 
+# 本地固定版本的 hugo 二进制（主题要求 >= 0.157，系统 brew 版本太旧）
+/.bin/
+
 # R / RStudio 会话与缓存（不该进版本库）
 .Rproj.user
 .Rhistory
