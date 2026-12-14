@@ -1,5 +1,5 @@
 ---
-title: 《安全边际》读书笔记：投资第一要务是杜绝亏损
+title: 《安全边际》：投资第一要务是杜绝亏损
 author: 揖光尘
 date: '2026-12-05'
 slug: margin-of-safety

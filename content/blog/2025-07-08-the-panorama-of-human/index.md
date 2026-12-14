@@ -1,5 +1,5 @@
 ---
-title: 《人的全景》读书笔记：洞察行为逻辑，突破认知牢笼
+title: 《人的全景》：洞察行为逻辑，突破认知牢笼
 author: 揖光尘
 date: '2025-07-08'
 slug: the-panorama-of-human

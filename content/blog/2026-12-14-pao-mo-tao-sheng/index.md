@@ -1,5 +1,5 @@
 ---
-title: 《泡沫逃生》读书笔记：技术改变世界，资本制造泡沫
+title: 《泡沫逃生》：技术改变世界，资本制造泡沫
 author: 揖光尘
 date: '2026-12-14'
 slug: pao-mo-tao-sheng
